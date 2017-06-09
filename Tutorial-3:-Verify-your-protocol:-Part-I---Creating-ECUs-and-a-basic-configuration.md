@@ -372,7 +372,7 @@ api.build_simulation(sim_env)
 api.run_simulation(sim_env)
 
 ```
-If you run the main_test.py using python you can see in the console that ECU My_Test_ECU_1 sends its data according to the defined sending actions at the application layer and we can see the send message at the receive and send_msg functions of the communication module.
+If you run the main_test.py using python you can see in the console that ECU My_Test_ECU_1 sends its data according to the defined sending actions at the application layer and we can see the send message at the send_msg function of this ECU. Also this message is received by all ECUs that are connected to the same bus as My_Test_ECU_1 and thus, we see that those ECUs´s receive_msg function is called after a little delay.
 This is the first step towards our protocol. More is to come in the next tutorial...
 
 
