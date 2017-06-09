@@ -254,7 +254,8 @@ As you can see the communication module contains a method called receive_msg and
 Also we can see that we used the standard implementation of the datalink and the physical layer and a segmentation class called SegmentTransportLayer which segments CAN messages according to the ISO standard for segmentation on both the sending and receiving side. Also note that the method get_type_id returns the identifier of our ECU which we use in the API to create the ECU.
 
 # 3. Running our Implementation
-Now that we have setup our ECUs we can run it. For this we create a method main_test.py and use the API to create our new ECU. Thus, we put the following code in the main_test.py module: 
+Now that we have setup our ECUs we can run it. For this we create a method main_test.py and use the API to create our new ECU. Using the command api.register_ecu_classes(os.path.join(os.path.dirname(__file__), "ecus")) we define the folder location at which our newly implemented ecu can be found.
+Thus, we put the following code in the main_test.py module: 
 ```python
 #!/usr/bin/env python
 import logging
@@ -284,12 +285,13 @@ api_log_path = os.path.join(os.path.dirname(__file__), "logs/api.log")
 api.show_logging(logging.INFO, api_log_path, True)
 
 # create an empty environment specification for the environment
-sim_env = api.create_environment(200)
+sim_env = api.create_environment(200) # lifetime of the application set to 200 seconds here!
 
 #===============================================================================
-#     Creating ECUs
+#     Creating multiple instances of our new implemented ECU
 #=============================================================================== 
-# create ECU with specification A
+# create ECU with specification A - has a sending action (can have multiple once) that defines
+# when and which messages are sent by the application layer of this ECU
 ecu_spec = RegularECUSpec(["My_Test_ECU_1"], 20000, 20000)
 ecu_spec.add_sending_actions(2, 0.5, 16, "TEST STRING B", 50)  # sends a at time 10, 10.5, 11... message id 16, content test string b and size 50
 ecu_group_1 = api.set_ecus(sim_env, 1, 'MyProtocolECU', ecu_spec)
@@ -303,7 +305,7 @@ ecu_spec = RegularECUSpec(["My_Test_ECU_4", "My_Test_ECU_5", "My_Test_ECU_6"], 2
 ecu_group_4 = api.set_ecus(sim_env, 3, 'MyProtocolECU', ecu_spec)
  
 #===============================================================================
-#     Creating Gateways
+#     Creating Gateways - to connect multiple busses
 #===============================================================================
 
 # create the Gateway specification
@@ -334,13 +336,7 @@ api.connect_bus_by_obj(sim_env, 'CAN_1', gateway_group_1 + ecu_group_3 + gateway
 api.connect_bus_by_obj(sim_env, 'CAN_2', ecu_group_4 + gateway_group_2)
  
 #===========================================================================
-#     Monitoring and Export of Results
-#
-#    Structure:
-#    environment connected to monitor object
-#    monitor object connected to ResultReader object
-#    ResultReader publishes data to the Interpreters
-#    Interpreters pass the data to connected GUI and/or to Files
+#     Monitoring and Export of Results - 
 #===========================================================================
 
 # create a Monitor and connect it to the environment
