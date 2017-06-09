@@ -185,7 +185,8 @@ class MyProtocolCommModule(AbstractCommModule):
             # do something here e.g. if message_id = Handshake request received here, 
             # -> send something as response e.g. 
             # PLACE CODE HERE
-            print("\n\n--Communication Layer: \nI am ECU " + self._ecu_id + "\nReceived message:\n - ID: " + str(message_id) +"\n - Content: " + message_data.get())
+            print("\n\nRECEIVER\nTime: "+str(self.sim_env.now)+"--Communication Layer: \nI am ECU " + self._ecu_id + "\nReceived message:\n - ID: " + str(message_id) +"\n - Content: " + message_data.get())
+        
         
         # push to higher layer
         return [message_id, message_data]
@@ -202,8 +203,8 @@ class MyProtocolCommModule(AbstractCommModule):
         '''        
         # do something with received messageforwards it 
         # PLACE CODE HERE        
-        print("\n\n--Communication Layer: \nI am ECU " + sender_id + "\nSending message:\n - ID: " + str(message_id)+"\n - Content: " + message.get())
-        
+        print("\n\nSENDER - \nTime: "+str(self.sim_env.now)+"--Communication Layer: \nI am ECU " + sender_id + "\nSending message:\n - ID: " + str(message_id)+"\n - Content: " + message.get())
+                
         # Send message - here send your message with your message_id
         yield  self.sim_env.process(self.transp_lay.send_msg(sender_id, message_id, message))
 
