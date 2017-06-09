@@ -1,0 +1,5 @@
+In the next tutorials I will describe how our simulator can be used to verify your protocol on a CAN and CAN FD bus architecture. In this tutorial we will start by implementing an ECU that can simply send and receive messages.
+
+# 1. Basics
+The simulator is based on the Software architecture as described here: http://wrap.warwick.ac.uk/80839/7/WRAP_sigbedr2016-mundhenk.pdf 
+The whole system consists of ECUs, Gateways and Busses. Each ECU consists of four main layers. The application layer, the security layer (called communication module in this project), the datalink layer and the physical layer. Per ECU, Messages that are sent, start on the application layer, are communicated to the communication module, then to the transport layer, then to the data link layer and then to the physical layer. On the physical layer the message is put on the bus as defined in CAN (incl. arbitration and all other CAN specifics) and all ECUs that are connected to this bus receive the message at the physical layer, pass it up to the datalink layer, then up to the transport layer, then up to the communication module and then up to the application layer.
