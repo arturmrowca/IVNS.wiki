@@ -1,8 +1,3 @@
+Welcome to the IVNS Simulator. You can use our simulator for your research about evaluation of temporal behavior in Automotive Networks. Currently communication of the CAN and CAN FD protocol can be verified with our simulator. Other protocols are planned to follow. If you are interested in our project and want to use the simulator for your research feel free to do so. If you have ideas and optimizations let us know by mailing us on arturmrowca@gmail.com 
 
-## 3.1. Create environment with existing ECUs
-
-To use existing ECUs and components of the simulator please take a look at the main_lwa_preset.py file as it explaines the
-existing functionality.
-This allows to send messages using the LASAN Protocol as introduced by Philipp Mundhenk et. al using defined settings.
-
-## 3.2. Create ECU with own protocol: Part I - Setting up an initial project
+You can find several walkthroughs and tutorials on this wiki. Check out the sidebar on the right of this page for that.
