@@ -58,23 +58,25 @@ So in the first step we change the implementation to the following and then run 
 # 2.3. Recording our result
 Now that we have a specified timing behaviour we need to record what happened. In our implementation this is done using "breakpoint". This concept will become clear in the following.
 To record the results the following steps are required. 
-(i) add the following imports: 
+## (i) add the following imports:
+```python 
 	from io_processing.surveillance_handler import MonitorInput, MonitorTags
 	from tools.general import General as G
-	import uuid
-(ii) make sure that the init method of the communication module contains the following line
-	self.monitor_list = RefList() 
-(iii) set your breakpoints
+	import uuid```
+## (ii) make sure that the init method of the communication module contains the following line
+	```python
+self.monitor_list = RefList()``` 
+## (iii) set your breakpoints
 At each step that you want to have recorded you need to specify a breakpoint, which is kind of a recording of the current state which will later tell us what happened.
 This is done using the method G().mon() as follows: 
-	(a) to be able to track a certain message and to see when operations where performed on it we need to create a unique identifier for the steps we want to have grouped together
+### (a) to be able to track a certain message and to see when operations where performed on it we need to create a unique identifier for the steps we want to have grouped together
 	for this we create an identifier  with uid = uuid.uuid4()
-	(b) Next, we specify the tag of our record. E.g. "AUTH_SEND_TIME_BEFORE_ENCRYPTION", "AUTH_SEND_TIME_AFTER_ENCRYPTION", "AUTH_RECEIVE_TIME_BEFORE_DECRYPTION", "AUTH_RECEIVE_TIME_AFTER_DECRYPTION"
+### (b) Next, we specify the tag of our record. E.g. "AUTH_SEND_TIME_BEFORE_ENCRYPTION", "AUTH_SEND_TIME_AFTER_ENCRYPTION", "AUTH_RECEIVE_TIME_BEFORE_DECRYPTION", "AUTH_RECEIVE_TIME_AFTER_DECRYPTION"
 		i.e. monitor_tag = "AUTH_SEND_TIME_BEFORE_ENCRYPTION"; Then we specify what the current ECU is with ecu_id, we specify some data we want to have written in the table e.g. using data = [], the
 		message_id of the current message, we can add the content of the message message_content = "HALLO", the size of the message (e.g. before encryption) size and the stream_id if needed. Also we can 
 		set an associated identifier e.g. with asc_id
 		If any field is not required we can simply leave it empty.
-		An example could be 
+		An example could be  ```python
 		data= ["TEST"]
 		monitor_tag = "AUTH_SEND_TIME_BEFORE_ENCRYPTION"
 		ecu_id = self._ecu_id
@@ -83,13 +85,13 @@ This is done using the method G().mon() as follows:
 		message_content = "HALLO"
 		size = size 
 		stream_id =432	
-		G().mon(self.monitor_list, MonitorInput(data, monitor_tag, ecu_id, self.sim_env.now, asc_id, msg_id, message_content, size, stream_id, uid))
+		G().mon(self.monitor_list, MonitorInput(data, monitor_tag, ecu_id, self.sim_env.now, asc_id, msg_id, message_content, size, stream_id, uid))```
 		
-(iv) register all monitor tags that you use so they can be seen in the results list 
-	(a) In the _init_ method write 
-		self._tags = ["AUTH_SEND_TIME_BEFORE_ENCRYPTION", "AUTH_SEND_TIME_AFTER_ENCRYPTION", "AUTH_RECEIVE_TIME_BEFORE_DECRYPTION", "AUTH_RECEIVE_TIME_AFTER_DECRYPTION"]     
-	(b) In the monitor_update method add 
-		G().register_eventline_tags(self._tags)
+## (iv) register all monitor tags that you use so they can be seen in the results list 
+In the _init_ method write 
+```python
+		self._tags = ["AUTH_SEND_TIME_BEFORE_ENCRYPTION", "AUTH_SEND_TIME_AFTER_ENCRYPTION", "AUTH_RECEIVE_TIME_BEFORE_DECRYPTION", "AUTH_RECEIVE_TIME_AFTER_DECRYPTION"]    ```
+
 		
 With this implementation you should already be able to record all timing behavior of your system. However, our framework is far bigger than that as you will see in the following 
 (especially in terms of encryption time and behavior).
