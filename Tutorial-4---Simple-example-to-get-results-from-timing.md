@@ -65,7 +65,7 @@ To record the results the following steps are required.
 	import uuid
 ```
 ## (ii) make sure that the init method of the communication module contains the following line
-	```python
+```python
 self.monitor_list = RefList()
 ``` 
 ## (iii) set your breakpoints
