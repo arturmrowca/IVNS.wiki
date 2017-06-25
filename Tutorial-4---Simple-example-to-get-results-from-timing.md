@@ -71,9 +71,10 @@ self.monitor_list = RefList()
 ## (iii) set your breakpoints
 At each step that you want to have recorded you need to specify a breakpoint, which is kind of a recording of the current state which will later tell us what happened.
 This is done using the method G().mon() as follows: 
-### (a) to be able to track a certain message and to see when operations where performed on it we need to create a unique identifier for the steps we want to have grouped together
-	for this we create an identifier  with uid = uuid.uuid4()
-### (b) Next, we specify the tag of our record. E.g. "AUTH_SEND_TIME_BEFORE_ENCRYPTION", "AUTH_SEND_TIME_AFTER_ENCRYPTION", "AUTH_RECEIVE_TIME_BEFORE_DECRYPTION", "AUTH_RECEIVE_TIME_AFTER_DECRYPTION"
+### (a) Create ID
+to be able to track a certain message and to see when operations where performed on it we need to create a unique identifier for the steps we want to have grouped together for this we create an identifier  with uid = uuid.uuid4()
+### (b) Register Tags
+Next, we specify the tag of our record. E.g. "AUTH_SEND_TIME_BEFORE_ENCRYPTION", "AUTH_SEND_TIME_AFTER_ENCRYPTION", "AUTH_RECEIVE_TIME_BEFORE_DECRYPTION", "AUTH_RECEIVE_TIME_AFTER_DECRYPTION"
 		i.e. monitor_tag = "AUTH_SEND_TIME_BEFORE_ENCRYPTION"; Then we specify what the current ECU is with ecu_id, we specify some data we want to have written in the table e.g. using data = [], the
 		message_id of the current message, we can add the content of the message message_content = "HALLO", the size of the message (e.g. before encryption) size and the stream_id if needed. Also we can 
 		set an associated identifier e.g. with asc_id
