@@ -95,11 +95,10 @@ if self._have_session_key and not message_id in [901, 902, 903]:
 ```
 			
 
-# 2. add timings 
+# 2. Add timings 
 Several examples of how timings are computed can be found in ECUSimulation/components/security/ecu/types/impl_sec_mod_lwa.py in StdSecurLwSecModTimingFunctions.
-What basically happens there is that the database is queried for each message that is to be encrypted, decrypted, hashed,... based on the message sizes. 
-If no value is found interpolation is used. Please checkout the database in ECUSimulation/config/data/measurements.db There you can also add your own measurements.
-WIth the lookup_interpol method all columns are queried based on the given arguments, as shown below.
+What basically happens there is that the measurements database is queried for each message that is to be encrypted, decrypted, hashed,... based on the message sizes. This DB maps message sizes to times it takes to perform operations on those sizes. If no value is found interpolation is used. Please checkout the database in ECUSimulation/config/data/measurements.db, where you will see which tags you can query with the lookup_interpol method.  There you can also add your own measurements.
+With the lookup_interpol method all columns are queried based on the given arguments, as shown below.
 
 E.g. the encryption time and decryption time can be retrieved using: 
 ```python
@@ -112,6 +111,7 @@ def _get_time_for_session_encryption(self):
 	key_len = EnumTrafor().to_value(AuKeyLengthEnum.bit_128)
 
 	library_tag = "Crypto_Lib_HW" # available tags: ['CyaSSL', 'Crypto_Lib_HW', 'Crypto_Lib_SW']
+
 
 	db_val = TimingDBMap().lookup_interpol(lib=library_tag, mode='ENCRYPTION', \
 										   keylen=key_len, alg=algorithm, data_size=size_to_encrypt,
