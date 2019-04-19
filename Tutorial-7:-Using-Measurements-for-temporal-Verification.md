@@ -18,7 +18,7 @@ Step 1: First, we transmit our certificate and a message encrypted with the priv
 		We transmit this message with ID 901. 
 		
 		-> So at the sending side we write in the send function: 
-		```python
+```python
 		print("Sending Certificate and my private key : ")
 		# Encrypt message with the public key
 		encrypted_msg = encryption_tools.asy_encrypt(message, self.my_certificate.pub_key_user)
@@ -30,13 +30,13 @@ Step 1: First, we transmit our certificate and a message encrypted with the priv
 			self.sim_env.now) + "--Communication Layer: \nI am ECU " + sender_id + "\nSending message:\n - ID: " + str(
 			sec_message_id) + "\n - Content: " + message_to_send.get())
 		yield self.sim_env.process(self.transp_lay.send_msg(sender_id, sec_message_id, message_to_send))
-		```
+```
 
 Step 2: At the receiver side we will now verify this certificate, and decrypt the message with the private key we got.
 		Then, we will generate a session_key that we will transmit back. This session_key is then used on both sides for communication.
 
 		So at the receiver side we write:
-		```python
+```python
 		if message_id == 901:
 			''' receive and verify certificate '''
 			[encrypted_msg, received_certificate, received_cert_private_key] = message_data.get()
@@ -49,13 +49,13 @@ Step 2: At the receiver side we will now verify this certificate, and decrypt th
 			self._have_session_key = True
 			sec_message_id = 902
 			yield self.sim_env.process(self.transp_lay.send_msg(self._ecu_id, sec_message_id, SegData(self._session_key, 30)))
-		```
+```
 	
 		Note here: yield to transp_lay  sends the message, while return gives it back to the application layer
 		
 Step 3: The receivers on the same bus will receive and store the session key. 
 		So in the receive function we will add another line: (this can of course be two seperate ECU types - here as an example for simplicity I put it in the same ECU type) 
-		```python
+```python
 		if message_id == 902:
 			# Read the message data -> which is session key
 			self._session_key = message_data.get()
@@ -63,12 +63,12 @@ Step 3: The receivers on the same bus will receive and store the session key.
 			sec_message_id = 903
 			
 			# FROM NOW ON communication over the session_key is done (for the ECUS that got the same session_key)
-		```
+```
 			
 Step 4:  Now we can run symmteric encryption 
 
 		by adding at the sender 
-		```python
+```python
 		# Encrypt message
 		encrypted_msg = sym_encrypt(message, self._session_key)
 		print("\n\nSENDER - \nTime: "+str(self.sim_env.now)+"--Communication Layer: \nI am ECU " + sender_id + "\nSending message:\n - ID: " + str(message_id)+"\n - Content: " + message.get())
@@ -83,10 +83,10 @@ Step 4:  Now we can run symmteric encryption
 		# Send message - here send your message with your message_id
 		encrypted_size = 30 # some size
 		yield self.sim_env.process(self.transp_lay.send_msg(sender_id, message_id, SegData(encrypted_msg, encrypted_size)))
-		```
+```
 		
 		and at the receiver 
-		```python
+```python
 		if self._have_session_key and not message_id in [901, 902, 903]:
 			decrypted_msg = sym_decrypt(message_data.get(), self._session_key)
 
@@ -98,7 +98,7 @@ Step 4:  Now we can run symmteric encryption
 				message_data = decrypted_msg.get()
 				# push to higher layer
 				return [message_id, message_data]
-		```
+```
 			
 
 # 2. add timings 
