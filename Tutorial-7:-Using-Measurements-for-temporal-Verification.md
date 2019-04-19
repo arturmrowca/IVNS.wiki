@@ -7,9 +7,9 @@ We will start with the result that we obtained from Tutorial 6, which we will no
 
 In Tutorial 6 we created a certificate + root certificates for each ECU. Those are stored in self.my_certificate and self.my_root_certificates.
 Noteably, in Line 
-
+```python
 [certificate, root_certificates_to_verify_this_certificate, self.certificate_private_key] = GeneralSpecPreset().certificate_manager.generate_valid_ecu_cert(self._ecu_id, CAEnum.CA_L311, 0, float('inf'))
-
+```
 a certificate is generated that has the key pair public key = certificate.pub_key_user and the private key = self.certificate_private_key
 
 
