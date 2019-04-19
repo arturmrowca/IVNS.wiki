@@ -2,22 +2,16 @@
 
 In this tutorial a full example will be given on how to exchange keys, perform asymteric encryption and then symmetric encryption. 
 Plus, we will show how our timing measurements could be used to estimate the encryption and decryption times. 
+We will start with the result that we obtained from Tutorial 6, which we will now extend step by step. Also refer to the code provided for this tutorial in the Tutorial 7 folder.
 
-We will start with the result that we obtained from Tutorial 6, which we will now extend step by step.
-
-In Tutorial 6 we created a certificate + root certificates for each ECU. Those are stored in self.my_certificate and self.my_root_certificates.
-Noteably, in Line 
+In Tutorial 6 we created a certificate + root certificates for each ECU. Those are stored in self.my_certificate and self.my_root_certificates, where in Line 
 ```python
 [certificate, root_certificates_to_verify_this_certificate, self.certificate_private_key] = GeneralSpecPreset().certificate_manager.generate_valid_ecu_cert(self._ecu_id, CAEnum.CA_L311, 0, float('inf'))
 ```
 a certificate is generated that has the key pair public key = certificate.pub_key_user and the private key = self.certificate_private_key
 
-
-Step 1: First, we transmit our certificate and a message encrypted with the private key of the certificate (i.e. of the current ECU), which 
-        we can decrypt with the public key in the certificate. 
-		We transmit this message with ID 901. 
-		
-		-> So at the sending side we write in the send function: 
+With this we can start implementing our easy protocol 
+Step 1: First, we transmit our certificate and a message encrypted with the private key of the certificate (i.e. of the current ECU), which  we can decrypt with the public key in the certificate. We transmit this message with ID 901. So at the sending side we write in the send function: 
 ```python
 print("Sending Certificate and my private key : ")
 # Encrypt message with the public key
